@@ -83,7 +83,7 @@ public class Shipment
         {
             return _trackingCode;
         }
-        set
+        private set
         {
             if (string.IsNullOrWhiteSpace(value))
             {
@@ -121,7 +121,7 @@ public class Shipment
         }
         set
         {
-            if (value <= 0 )
+            if (value <= 0)
             {
                 Console.WriteLine("Invalid Weight");
                 return;
@@ -137,7 +137,7 @@ public class Shipment
         {
             return _deliveryFee;
         }
-        set
+        private set
         {
             if (value <= 0)
             {
@@ -149,7 +149,72 @@ public class Shipment
         }
     }
 
+    public decimal EstimatedCost
+    {
+        get
+        {
+            return DeliveryFee + ((decimal)Weight * 5);
+        }
+    }
+
     public DeliveryAddress Destination;
+
+    public Shipment(string trackingCode)
+    : this(
+        trackingCode,
+        "Unknown",
+        1,
+        50m,
+        new DeliveryAddress("Alexandria", "2034", 4))
+    {
+    }
+
+    public Shipment(
+        string trackingCode,
+        string description,
+        double weight,
+        decimal deliveryFee,
+        DeliveryAddress destination)
+    {
+        if (string.IsNullOrWhiteSpace(trackingCode))
+            Console.WriteLine("Invalid tracking code");
+
+        if (string.IsNullOrWhiteSpace(description))
+            Console.WriteLine("Invalid description");
+
+        if (weight <= 0)
+            Console.WriteLine("Invalid weight");
+
+        if (deliveryFee <= 0)
+            Console.WriteLine("Invalid delivery fee");
+
+        this.TrackingCode = trackingCode;
+        this.Description = description;
+        this.Weight = weight;
+        this.DeliveryFee = deliveryFee;
+        this.Destination = destination;
+    }
+
+    public void UpdateDeliveryFee(decimal newFee)
+    {
+        if (newFee > 0)
+        {
+            this.DeliveryFee = newFee;
+        }
+        else
+        {
+            Console.WriteLine("Invalid delivery fee");
+        }
+    }
+    public void PrintShipment()
+    {
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight}");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+        Console.WriteLine($"Destination: {Destination}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+    }
 }
 
 public struct DeliveryAddress
