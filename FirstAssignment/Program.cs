@@ -68,7 +68,75 @@
 
 #endregion
 #region Question 4
+DeliveryCenter deliveryCenter = new DeliveryCenter();
 
+string trackingCode = "";
+string description = "";
+double weight = 0;
+decimal deliveryFee = 0;
+
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine($"Enter shipment {i + 1} details:");
+
+    Console.WriteLine("Tracking Code:");
+    trackingCode = Console.ReadLine();
+
+    Console.WriteLine("Description:");
+    description = Console.ReadLine();
+
+    Console.WriteLine("Weight:");
+    weight = double.Parse(Console.ReadLine());
+
+    Console.WriteLine("Delivery Fee:");
+    deliveryFee = decimal.Parse(Console.ReadLine());
+
+
+    DeliveryAddress address = new DeliveryAddress(
+        "Alexandria", "Main Street", 10
+    );
+
+
+    Shipment shipment = new Shipment(
+        trackingCode,
+        description,
+        weight,
+        deliveryFee,
+        address
+    );
+
+    deliveryCenter.AddShipment(shipment);
+}
+
+for (int i = 0; i < 3; i++)
+{
+    Shipment? shipment = deliveryCenter[i];
+
+    if (shipment != null)
+    {
+        shipment.PrintShipment();
+    }
+}
+
+
+Console.WriteLine("Enter tracking code to search:");
+
+string? searchCode = Console.ReadLine();
+
+
+if (!string.IsNullOrWhiteSpace(searchCode))
+{
+    Shipment? shipment = deliveryCenter[searchCode];
+
+    if (shipment != null)
+        shipment.PrintShipment();
+    else
+        Console.WriteLine("Shipment not found.");
+}
+else
+{
+    Console.WriteLine("Shipment not found.");
+}
 
 public class DeliveryCenter
 {
@@ -96,7 +164,22 @@ public class DeliveryCenter
             shipments[index] = value;
         }
     }
+    public Shipment? this[string trackingCode]
+    {
+        get
+        {
+            foreach (Shipment? shipment in shipments)
+            {
+                if (shipment != null &&
+                    shipment.TrackingCode == trackingCode)
+                {
+                    return shipment;
+                }
+            }
 
+            return null;
+        }
+    }
     public bool AddShipment(Shipment shipment)
     {
         if (shipment == null)
@@ -196,6 +279,7 @@ public class Shipment
         }
     }
 
+    public DeliveryAddress Destination;
     public decimal EstimatedCost
     {
         get
@@ -204,7 +288,6 @@ public class Shipment
         }
     }
 
-    public DeliveryAddress Destination;
 
     public Shipment(string trackingCode)
     : this(
