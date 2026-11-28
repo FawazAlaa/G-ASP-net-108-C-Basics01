@@ -68,6 +68,53 @@
 
 #endregion
 #region Question 4
+
+
+public class DeliveryCenter
+{
+    private Shipment[] shipments = new Shipment[10];
+
+    public Shipment? this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= shipments.Length)
+            {
+                return null;
+            }
+
+            return shipments[index];
+        }
+
+        set
+        {
+            if (index < 0 || index >= shipments.Length)
+            {
+                return;
+            }
+
+            shipments[index] = value;
+        }
+    }
+
+    public bool AddShipment(Shipment shipment)
+    {
+        if (shipment == null)
+            return false;
+
+        for (int i = 0; i < shipments.Length; i++)
+        {
+            if (shipments[i] == null)
+            {
+                shipments[i] = shipment;
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 public class Shipment
 {
     // Private fields
