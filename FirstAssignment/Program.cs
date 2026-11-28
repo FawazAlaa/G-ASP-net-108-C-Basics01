@@ -37,15 +37,121 @@
 #region Question 3
 
 
-DeliveryAddress newAddress = new DeliveryAddress("Alexnadria", "2034", 4);
+//DeliveryAddress newAddress = new DeliveryAddress("Alexnadria", "2034", 4);
 
-DeliveryAddress newAddress01 = newAddress;
-newAddress01.city = "Cairo";
-newAddress01.street = "2000";
-newAddress01.BuildingNumber = 1;
+//DeliveryAddress newAddress01 = newAddress;
+//newAddress01.city = "Cairo";
+//newAddress01.street = "2000";
+//newAddress01.BuildingNumber = 1;
 
-Console.WriteLine(newAddress);
-Console.WriteLine( "Well cairo one is " + newAddress01);
+//Console.WriteLine(newAddress);
+//Console.WriteLine( "Well cairo one is " + newAddress01);
+//public struct DeliveryAddress
+//{
+//    public string city;
+//    public string street;
+//    public int BuildingNumber;
+
+
+//    public DeliveryAddress(string city, string street, int BuildingNumber)
+//    {
+//        this.city = city;
+//        this.street = street;
+//        this.BuildingNumber = BuildingNumber;
+//    }
+
+//    public override string ToString()
+//    {
+//        return $"FullAddress:{city} {street} {BuildingNumber}";
+//    }
+//}
+
+#endregion
+#region Question 4
+public class Shipment
+{
+    // Private fields
+    private string _trackingCode = "";
+    private string _description = "";
+    private double _weight;
+    private decimal _deliveryFee;
+
+    // Public properties
+    public string TrackingCode
+    {
+        get
+        {
+            return _trackingCode;
+        }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Console.WriteLine("Invalid Tracking Code");
+                return;
+            }
+
+            _trackingCode = value;
+        }
+    }
+
+    public string Description
+    {
+        get
+        {
+            return _description;
+        }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Console.WriteLine("Invalid Description");
+                return;
+            }
+
+            _description = value;
+        }
+    }
+
+    public double Weight
+    {
+        get
+        {
+            return _weight;
+        }
+        set
+        {
+            if (value <= 0 )
+            {
+                Console.WriteLine("Invalid Weight");
+                return;
+            }
+
+            _weight = value;
+        }
+    }
+
+    public decimal DeliveryFee
+    {
+        get
+        {
+            return _deliveryFee;
+        }
+        set
+        {
+            if (value <= 0)
+            {
+                Console.WriteLine("Invalid Delivery Fee");
+                return;
+            }
+
+            _deliveryFee = value;
+        }
+    }
+
+    public DeliveryAddress Destination;
+}
+
 public struct DeliveryAddress
 {
     public string city;
@@ -65,12 +171,6 @@ public struct DeliveryAddress
         return $"FullAddress:{city} {street} {BuildingNumber}";
     }
 }
-
-#endregion
-#region Question 4
-//Declare an enum Genre { Fiction, NonFiction, Science }. Add a Genre property to Book,
-//assign it Genre.Science, and print it.
-//Console.WriteLine(book01.property); //enum declared in the User.Shared
 
 #endregion
 #region Question 5
