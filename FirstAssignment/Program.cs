@@ -369,54 +369,30 @@ public struct DeliveryAddress
 
 #endregion
 #region Question 5
-//Console.WriteLine((int)Genre.Fiction);
-//Console.WriteLine((int)Genre.NonFiction);
-//Console.WriteLine((int)Genre.Science);
+
 
 
 
 #endregion
 #region Question 6
-//Given int genreNumber = 1;, cast it into a Genre value and print the result.
-//int genreNumber = 1;
-//Genre genre = (Genre)genreNumber;
-//Console.WriteLine(genre);
+
 
 #endregion
 
 #region Question 7
-//Given Genre genre = Genre.Fiction;, convert it into a string using ToString() and print it.
-//Genre genre = Genre.Fiction;
-//Console.WriteLine(genre.ToString());
+
 
 #endregion
 
 
 #region Question 8
-//Given string genreText = "Science";, convert it into a Genre value using Enum.Parse() and
-//print the result.
-//string genreText = "Science";
 
-//Console.WriteLine( Enum.Parse<Genre>(genreText));
 
 #endregion
 
 
 #region Question 9
-//Given string genreText = "Mystery"; (not a valid Genre value), use Enum.TryParse() to
-//attempt the conversion. Print "Unknown genre" if it fails.
-//string genreText = "Mystery";
 
-//bool isValid = Enum.TryParse<Genre>(genreText, out Genre genre);
-
-//if (isValid)
-//{
-//    Console.WriteLine(genre);
-//}
-//else
-//{
-//    Console.WriteLine("Unknown genre");
-//}
 
 #endregion
 
