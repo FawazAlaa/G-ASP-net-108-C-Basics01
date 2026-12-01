@@ -1,94 +1,356 @@
 ﻿#region Question 1
-//Add a private string password = "secret"; field to a Book class. Try to print it from Main
-//(outside the class). What happens, and why?
+//Answer the following questions:
+//a) What is the difference between a class and a struct?
+//class is a reference type , while struct is a value type. This means that when you create an instance of a class, 
+//it is stored on the heap and accessed through a reference, 
+//while an instance of a struct is stored on the stack and accessed directly. 
+//Classes support inheritance, while structs do not. 
+//Additionally, classes can have destructors and finalizers, while structs cannot. new not in course but i added it 
 
-using User.Shared;
-
-Book book01 = new Book();
-
-//book01.Name = "Star";
-
-//Console.WriteLine(book01.Name);
-//Console.WriteLine(book01.password);//'Book' does not contain a definition for 'password' and no accessible extension method
-//'password' accepting a first argument of type 'Book' could be found (are you missing a using directive or an assembly reference?)
-//because the access modifier at private  which is only available within the containing class
-
-
-
+//b) Why are classes more suitable than structs for large applications?
+//Classes are generally more suitable than structs for complex objects in large applications
+//because they offer more flexibility,
+//support inheritance, and avoid unnecessary copying of large amounts of data.
 
 #endregion
 #region Question2 
+//a) Which class is the parent class? Shipment
+//b) Which class is the child class? ExpressShipment
+//c) What members are inherited by ExpressShipment? TrackingCode
+//d) Why is inheritance better than duplicating the same code in multiple classes? it promotes code reusability, maintainability, and consistency.
 
-//Add an internal int copiesInStock = 5; field to Book. Print it from Main. Does it compile?
-//Why ?
-//Console.WriteLine(book01.copiesInStock);
-//No doesnty compile because access modifier is internal which is only used inside the same project
 
 
 #endregion
 #region Question 3
-//Add a public string Title; field to Book.Set it and print it from Main.
-//book01.Title = "Clean Code";
-//Console.WriteLine(book01.Title);
+
+
+//DeliveryAddress newAddress = new DeliveryAddress("Alexnadria", "2034", 4);
+
+//DeliveryAddress newAddress01 = newAddress;
+//newAddress01.city = "Cairo";
+//newAddress01.street = "2000";
+//newAddress01.BuildingNumber = 1;
+
+//Console.WriteLine(newAddress);
+//Console.WriteLine( "Well cairo one is " + newAddress01);
+//public struct DeliveryAddress
+//{
+//    public string city;
+//    public string street;
+//    public int BuildingNumber;
+
+
+//    public DeliveryAddress(string city, string street, int BuildingNumber)
+//    {
+//        this.city = city;
+//        this.street = street;
+//        this.BuildingNumber = BuildingNumber;
+//    }
+
+//    public override string ToString()
+//    {
+//        return $"FullAddress:{city} {street} {BuildingNumber}";
+//    }
+//}
 
 #endregion
 #region Question 4
-//Declare an enum Genre { Fiction, NonFiction, Science }. Add a Genre property to Book,
-//assign it Genre.Science, and print it.
-//Console.WriteLine(book01.property); //enum declared in the User.Shared
+DeliveryCenter deliveryCenter = new DeliveryCenter();
 
-#endregion
-#region Question 5
-//Console.WriteLine((int)Genre.Fiction);
-//Console.WriteLine((int)Genre.NonFiction);
-//Console.WriteLine((int)Genre.Science);
+string trackingCode = "";
+string description = "";
+double weight = 0;
+decimal deliveryFee = 0;
 
-
-
-#endregion
-#region Question 6
-//Given int genreNumber = 1;, cast it into a Genre value and print the result.
-//int genreNumber = 1;
-//Genre genre = (Genre)genreNumber;
-//Console.WriteLine(genre);
-
-#endregion
-
-#region Question 7
-//Given Genre genre = Genre.Fiction;, convert it into a string using ToString() and print it.
-//Genre genre = Genre.Fiction;
-//Console.WriteLine(genre.ToString());
-
-#endregion
-
-
-#region Question 8
-//Given string genreText = "Science";, convert it into a Genre value using Enum.Parse() and
-//print the result.
-//string genreText = "Science";
-
-//Console.WriteLine( Enum.Parse<Genre>(genreText));
-
-#endregion
-
-
-#region Question 9
-//Given string genreText = "Mystery"; (not a valid Genre value), use Enum.TryParse() to
-//attempt the conversion. Print "Unknown genre" if it fails.
-string genreText = "Mystery";
-
-bool isValid = Enum.TryParse<Genre>(genreText, out Genre genre);
-
-if (isValid)
+for (int i = 0; i < 3; i++)
 {
-    Console.WriteLine(genre);
+    Console.WriteLine($"Enter shipment {i + 1} details:");
+
+    Console.WriteLine("Tracking Code:");
+    trackingCode = Console.ReadLine();
+
+    Console.WriteLine("Description:");
+    description = Console.ReadLine();
+
+    Console.WriteLine("Weight:");
+    weight = double.Parse(Console.ReadLine());
+
+    Console.WriteLine("Delivery Fee:");
+    deliveryFee = decimal.Parse(Console.ReadLine());
+
+
+    DeliveryAddress address = new DeliveryAddress(
+        "Alexandria", "Main Street", 10
+    );
+
+
+    Shipment shipment = new Shipment(
+        trackingCode,
+        description,
+        weight,
+        deliveryFee,
+        address
+    );
+
+    deliveryCenter.AddShipment(shipment);
+}
+
+for (int i = 0; i < 3; i++)
+{
+    Shipment? shipment = deliveryCenter[i];
+
+    if (shipment != null)
+    {
+        shipment.PrintShipment();
+    }
+}
+
+
+Console.WriteLine("Enter tracking code to search:");
+
+string? searchCode = Console.ReadLine();
+
+
+if (!string.IsNullOrWhiteSpace(searchCode))
+{
+    Shipment? shipment = deliveryCenter[searchCode];
+
+    if (shipment != null)
+        shipment.PrintShipment();
+    else
+        Console.WriteLine("Shipment not found.");
 }
 else
 {
-    Console.WriteLine("Unknown genre");
+    Console.WriteLine("Shipment not found.");
 }
 
-#endregion
+public class DeliveryCenter
+{
+    private Shipment[] shipments = new Shipment[10];
+
+    public Shipment? this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= shipments.Length)
+            {
+                return null;
+            }
+
+            return shipments[index];
+        }
+
+        set
+        {
+            if (index < 0 || index >= shipments.Length)
+            {
+                return;
+            }
+
+            shipments[index] = value;
+        }
+    }
+    public Shipment? this[string trackingCode]
+    {
+        get
+        {
+            foreach (Shipment? shipment in shipments)
+            {
+                if (shipment != null &&
+                    shipment.TrackingCode == trackingCode)
+                {
+                    return shipment;
+                }
+            }
+
+            return null;
+        }
+    }
+    public bool AddShipment(Shipment shipment)
+    {
+        if (shipment == null)
+            return false;
+
+        for (int i = 0; i < shipments.Length; i++)
+        {
+            if (shipments[i] == null)
+            {
+                shipments[i] = shipment;
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+public class Shipment
+{
+    // Private fields
+    private string _trackingCode = "";
+    private string _description = "";
+    private double _weight;
+    private decimal _deliveryFee;
+
+    // Public properties
+    public string TrackingCode
+    {
+        get
+        {
+            return _trackingCode;
+        }
+        private set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Console.WriteLine("Invalid Tracking Code");
+                return;
+            }
+
+            _trackingCode = value;
+        }
+    }
+
+    public string Description
+    {
+        get
+        {
+            return _description;
+        }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Console.WriteLine("Invalid Description");
+                return;
+            }
+
+            _description = value;
+        }
+    }
+
+    public double Weight
+    {
+        get
+        {
+            return _weight;
+        }
+        set
+        {
+            if (value <= 0)
+            {
+                Console.WriteLine("Invalid Weight");
+                return;
+            }
+
+            _weight = value;
+        }
+    }
+
+    public decimal DeliveryFee
+    {
+        get
+        {
+            return _deliveryFee;
+        }
+        private set
+        {
+            if (value <= 0)
+            {
+                Console.WriteLine("Invalid Delivery Fee");
+                return;
+            }
+
+            _deliveryFee = value;
+        }
+    }
+
+    public DeliveryAddress Destination;
+    public decimal EstimatedCost
+    {
+        get
+        {
+            return DeliveryFee + ((decimal)Weight * 5);
+        }
+    }
 
 
+    public Shipment(string trackingCode)
+    : this(
+        trackingCode,
+        "Unknown",
+        1,
+        50m,
+        new DeliveryAddress("Alexandria", "2034", 4))
+    {
+    }
 
+    public Shipment(
+        string trackingCode,
+        string description,
+        double weight,
+        decimal deliveryFee,
+        DeliveryAddress destination)
+    {
+        if (string.IsNullOrWhiteSpace(trackingCode))
+            Console.WriteLine("Invalid tracking code");
+
+        if (string.IsNullOrWhiteSpace(description))
+            Console.WriteLine("Invalid description");
+
+        if (weight <= 0)
+            Console.WriteLine("Invalid weight");
+
+        if (deliveryFee <= 0)
+            Console.WriteLine("Invalid delivery fee");
+
+        this.TrackingCode = trackingCode;
+        this.Description = description;
+        this.Weight = weight;
+        this.DeliveryFee = deliveryFee;
+        this.Destination = destination;
+    }
+
+    public void UpdateDeliveryFee(decimal newFee)
+    {
+        if (newFee > 0)
+        {
+            this.DeliveryFee = newFee;
+        }
+        else
+        {
+            Console.WriteLine("Invalid delivery fee");
+        }
+    }
+    public void PrintShipment()
+    {
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight}");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+        Console.WriteLine($"Destination: {Destination}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+    }
+}
+
+public struct DeliveryAddress
+{
+    public string city;
+    public string street;
+    public int BuildingNumber;
+
+
+    public DeliveryAddress(string city, string street, int BuildingNumber)
+    {
+        this.city = city;
+        this.street = street;
+        this.BuildingNumber = BuildingNumber;
+    }
+
+    public override string ToString()
+    {
+        return $"FullAddress:{city} {street} {BuildingNumber}";
+    }
+}
