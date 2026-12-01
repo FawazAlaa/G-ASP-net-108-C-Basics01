@@ -1,11 +1,12 @@
 ﻿#region Question 1
 //Answer the following questions:
 //a) What is the difference between a class and a struct?
-//class is a reference type , while struct is a value type. This means that when you create an instance of a class, 
-//it is stored on the heap and accessed through a reference, 
+//Classes are reference types, while structs are value types. Class variables hold references to objects, 
+//while struct variables hold their values directly.
 //while an instance of a struct is stored on the stack and accessed directly. 
 //Classes support inheritance, while structs do not. 
-//Additionally, classes can have destructors and finalizers, while structs cannot. new not in course but i added it 
+//Additionally, Struct: Always has an implicit parameterless constructor that initializes its fields to their default values, even if you define another constructor with parameters.
+//Class: Gets an implicit parameterless constructor only if you haven't defined any constructors yourself. 
 
 //b) Why are classes more suitable than structs for large applications?
 //Classes are generally more suitable than structs for complex objects in large applications
@@ -25,77 +26,118 @@
 #region Question 3
 DeliveryCenter deliveryCenter = new DeliveryCenter();
 
-string trackingCode = "";
-string description = "";
-decimal weight = 0;
-decimal deliveryFee = 0;
+Console.WriteLine("Enter delivery center name:");
+deliveryCenter.Name = Console.ReadLine() ?? "";
 
 for (int i = 0; i < 3; i++)
 {
-    Console.WriteLine($"Enter shipment {i + 1} details:");
+    if (i == 0)
+        Console.WriteLine("Enter Standard Shipment details:");
+    else if (i == 1)
+        Console.WriteLine("Enter Express Shipment details:");
+    else
+        Console.WriteLine("Enter International Shipment details:");
 
     Console.WriteLine("Tracking Code:");
-    trackingCode = Console.ReadLine();
+    string trackingCode = Console.ReadLine() ?? "";
 
     Console.WriteLine("Description:");
-    description = Console.ReadLine();
+    string description = Console.ReadLine() ?? "";
 
     Console.WriteLine("Weight:");
-    weight = decimal.Parse(Console.ReadLine());
+    decimal weight = decimal.Parse(Console.ReadLine()!);
 
     Console.WriteLine("Delivery Fee:");
-    deliveryFee = decimal.Parse(Console.ReadLine());
+    decimal deliveryFee = decimal.Parse(Console.ReadLine()!);
 
+    Console.WriteLine("City:");
+    string city = Console.ReadLine() ?? "";
+
+    Console.WriteLine("Street:");
+    string street = Console.ReadLine() ?? "";
+
+    Console.WriteLine("Building Number:");
+    int buildingNumber = int.Parse(Console.ReadLine()!);
 
     DeliveryAddress address = new DeliveryAddress(
-        "Alexandria", "Main Street", 10
+        city, street, buildingNumber
     );
 
+    Shipment shipment;
 
-    Shipment shipment = new Shipment(
-        trackingCode,
-        description,
-        weight,
-        deliveryFee,
-        address
-    );
-
-    deliveryCenter.AddShipment(shipment);
-}
-
-for (int i = 0; i < 3; i++)
-{
-    Shipment? shipment = deliveryCenter[i];
-
-    if (shipment != null)
+    if (i == 0)
     {
-        shipment.PrintShipment();
+        shipment = new StandardShipment(
+            trackingCode, description,
+            weight, deliveryFee, address
+        );
     }
+    else if (i == 1)
+    {
+        Console.WriteLine("Extra Fee:");
+        decimal extraFee = decimal.Parse(Console.ReadLine()!);
+
+        shipment = new ExpressShipment(
+            trackingCode, description,
+            weight, deliveryFee, address, extraFee
+        );
+    }
+    else
+    {
+        Console.WriteLine("Customs Fee:");
+        decimal customsFee = decimal.Parse(Console.ReadLine()!);
+
+        Console.WriteLine("Destination Country:");
+        string destinationCountry = Console.ReadLine() ?? "";
+
+        shipment = new InternationalShipment(
+            trackingCode, description,
+            weight, deliveryFee, address,
+            customsFee, destinationCountry
+        );
+    }
+
+    deliveryCenter.AddShipment(shipment); //lma ya5las yezwod w ba3d kda ye5osh fe i=1 o ba3d kda 2 w add
 }
 
+Console.WriteLine($"All shipments in {deliveryCenter.Name}:");
+deliveryCenter.PrintAllShipments();
 
+// Search for a shipment
 Console.WriteLine("Enter tracking code to search:");
+string searchCode = Console.ReadLine() ?? "";
 
-string? searchCode = Console.ReadLine();
+Shipment? foundShipment = deliveryCenter[searchCode];
 
-
-if (!string.IsNullOrWhiteSpace(searchCode))
+if (foundShipment != null)
 {
-    Shipment? shipment = deliveryCenter[searchCode];
-
-    if (shipment != null)
-        shipment.PrintShipment();
-    else
-        Console.WriteLine("Shipment not found.");
+    foundShipment.PrintShipment();
 }
 else
 {
     Console.WriteLine("Shipment not found.");
 }
 
+Console.WriteLine("Enter tracking code to remove:");
+string removeCode = Console.ReadLine() ?? "";
+
+if (deliveryCenter.RemoveShipment(removeCode))
+{
+    Console.WriteLine("Shipment removed successfully.");
+}
+else
+{
+    Console.WriteLine("Shipment not found.");
+}
+
+Console.WriteLine("Remaining shipments:");
+deliveryCenter.PrintAllShipments();
+
+//Classes<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 public class DeliveryCenter
 {
-    private Shipment[] shipments = new Shipment[10];
+    public string Name { get; set; } = "";
+    private Shipment?[] shipments = new Shipment?[20];
 
     public Shipment? this[int index]
     {
@@ -151,9 +193,36 @@ public class DeliveryCenter
 
         return false;
     }
+
+    public bool RemoveShipment(string trackingCode)
+    {
+        for (int i = 0; i < shipments.Length; i++)
+        {
+            if (shipments[i] != null &&
+                shipments[i].TrackingCode == trackingCode)
+            {
+                shipments[i] = null;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void PrintAllShipments()
+    {
+        foreach (Shipment? shipment in shipments)
+        {
+            if (shipment != null)
+            {
+                shipment.PrintShipment();
+            }
+        }
+    }
 }
 
 public class Shipment
+    
 {
     // Private fields
     private string _trackingCode = "";
@@ -235,7 +304,7 @@ public class Shipment
     }
 
     public DeliveryAddress Destination;
-    public decimal EstimatedCost
+    public virtual decimal EstimatedCost
     {
         get
         {
@@ -321,4 +390,110 @@ public struct DeliveryAddress
         return $"FullAddress:{city} {street} {BuildingNumber}";
     }
 }
+
+
+public class StandardShipment : Shipment
+{
+    public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+        : base(trackingCode, description, weight, deliveryFee, destination)
+    {
+    }
+}
+
+public class ExpressShipment : Shipment
+{
+    private decimal _extraFee;
+    public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination , decimal extraFee)
+        : base(trackingCode, description, weight, deliveryFee, destination)
+    {
+        this.ExtraFee = extraFee;
+    }
+    public decimal ExtraFee
+    {
+        get
+        {
+            return _extraFee;
+        }
+        set
+        {
+            if (value < 0)
+            {
+                Console.WriteLine("Invalid Extra Fee");
+                return;
+            }
+            _extraFee = value;
+        }
+    }
+    //This is what we have taken in the course but for true override we have to use something that is not in the course yet which is
+    //the override keyword and we have to make the EstimatedCost property in the Shipment class virtual
+    //and then we can override it here in the ExpressShipment class
+    //public  decimal OverrideEstimatedCost
+    //{
+    //    get
+    //    {
+    //        return base.EstimatedCost + ExtraFee;
+    //    }
+    //}
+    public override decimal EstimatedCost
+    {
+        get
+        {
+            return base.EstimatedCost + ExtraFee;
+        }
+    }
+}
+
+public class InternationalShipment : Shipment
+{
+    private decimal _customsFee;
+    private string _destinationCountry;
+    public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee, string destinationCountry)
+        : base(trackingCode, description, weight, deliveryFee, destination)
+    {
+        this.CustomsFee = customsFee;
+        this.DestinationCountry = destinationCountry;
+    }
+    public decimal CustomsFee
+    {
+        get
+        {
+            return _customsFee;
+        }
+        set
+        {
+            if (value < 0)
+            {
+                Console.WriteLine("Invalid Customs Fee");
+                return;
+            }
+            _customsFee = value;
+        }
+    }
+    public string DestinationCountry
+    {
+        get
+        {
+            return _destinationCountry;
+        }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                Console.WriteLine("Invalid Destination Country");
+                return;
+            }
+            _destinationCountry = value;
+        }
+    }
+    public override decimal EstimatedCost
+    {
+        get
+        {
+            return base.EstimatedCost + CustomsFee;
+        }
+    }
+
+
+}
+
 #endregion
