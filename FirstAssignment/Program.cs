@@ -23,44 +23,11 @@
 
 #endregion
 #region Question 3
-
-
-//DeliveryAddress newAddress = new DeliveryAddress("Alexnadria", "2034", 4);
-
-//DeliveryAddress newAddress01 = newAddress;
-//newAddress01.city = "Cairo";
-//newAddress01.street = "2000";
-//newAddress01.BuildingNumber = 1;
-
-//Console.WriteLine(newAddress);
-//Console.WriteLine( "Well cairo one is " + newAddress01);
-//public struct DeliveryAddress
-//{
-//    public string city;
-//    public string street;
-//    public int BuildingNumber;
-
-
-//    public DeliveryAddress(string city, string street, int BuildingNumber)
-//    {
-//        this.city = city;
-//        this.street = street;
-//        this.BuildingNumber = BuildingNumber;
-//    }
-
-//    public override string ToString()
-//    {
-//        return $"FullAddress:{city} {street} {BuildingNumber}";
-//    }
-//}
-
-#endregion
-#region Question 4
 DeliveryCenter deliveryCenter = new DeliveryCenter();
 
 string trackingCode = "";
 string description = "";
-double weight = 0;
+decimal weight = 0;
 decimal deliveryFee = 0;
 
 for (int i = 0; i < 3; i++)
@@ -74,7 +41,7 @@ for (int i = 0; i < 3; i++)
     description = Console.ReadLine();
 
     Console.WriteLine("Weight:");
-    weight = double.Parse(Console.ReadLine());
+    weight = decimal.Parse(Console.ReadLine());
 
     Console.WriteLine("Delivery Fee:");
     deliveryFee = decimal.Parse(Console.ReadLine());
@@ -191,7 +158,7 @@ public class Shipment
     // Private fields
     private string _trackingCode = "";
     private string _description = "";
-    private double _weight;
+    private decimal _weight;
     private decimal _deliveryFee;
 
     // Public properties
@@ -231,7 +198,7 @@ public class Shipment
         }
     }
 
-    public double Weight
+    public decimal Weight
     {
         get
         {
@@ -290,7 +257,7 @@ public class Shipment
     public Shipment(
         string trackingCode,
         string description,
-        double weight,
+        decimal weight,
         decimal deliveryFee,
         DeliveryAddress destination)
     {
@@ -354,3 +321,4 @@ public struct DeliveryAddress
         return $"FullAddress:{city} {street} {BuildingNumber}";
     }
 }
+#endregion
