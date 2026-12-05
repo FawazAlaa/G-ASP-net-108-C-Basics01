@@ -1,29 +1,33 @@
 ﻿#region Question 1
-//Answer the following questions:
-//a) What is the difference between a class and a struct?
-//Classes are reference types, while structs are value types. Class variables hold references to objects, 
-//while struct variables hold their values directly.
-//while an instance of a struct is stored on the stack and accessed directly. 
-//Classes support inheritance, while structs do not. 
-//Additionally, Struct: Always has an implicit parameterless constructor that initializes its fields to their default values, even if you define another constructor with parameters.
-//Class: Gets an implicit parameterless constructor only if you haven't defined any constructors yourself. 
+//Overloading, Overriding, and Binding
+//a) What is the difference between Method Overloading and Method Overriding?
+//Method overloading is when multiple methods have the same name but different parameters, 
+//either in their number, type, or order.
+//Method overriding is when a derived class changes the implementation of an inherited method while 
+//maintaining the same method name and parameter signature.
+//b) What is the difference between Static Binding and Dynamic Binding?
+//The method to be called is determined at compile time, based on the declared types and method signatures.
+//The method implementation to be executed is determined at runtime, based on the actual type of the object.
 
-//b) Why are classes more suitable than structs for large applications?
-//Classes are generally more suitable than structs for complex objects in large applications
-//because they offer more flexibility,
-//support inheritance, and avoid unnecessary copying of large amounts of data.
+//Q2
+//a) a) What is the purpose of the sealed keyword when applied to a class?
+//The sealed keyword, when applied to a class, prevents any other class from inheriting from it,
+//effectively stopping the inheritance chain at that point.
+//b) What is the difference between a sealed class and a sealed method?
+//Sealed class: A sealed class cannot be inherited by any other class. It is the final class in the inheritance hierarchy.
+//Sealed method: A sealed method is a method that cannot be overridden in any derived class.
+//c) Can a sealed method be overridden? Why?
+//No, a sealed method cannot be overridden. The purpose of sealing a method is to prevent further overriding in derived classes, ensuring that the implementation remains unchanged in the inheritance hierarchy.
 
 #endregion
 #region Question2 
-//a) Which class is the parent class? Shipment
-//b) Which class is the child class? ExpressShipment
-//c) What members are inherited by ExpressShipment? TrackingCode
-//d) Why is inheritance better than duplicating the same code in multiple classes? it promotes code reusability, maintainability, and consistency.
 
 
 
 #endregion
 #region Question 3
+using Main;
+
 DeliveryCenter deliveryCenter = new DeliveryCenter();
 
 Console.WriteLine("Enter delivery center name:");
@@ -133,367 +137,9 @@ else
 Console.WriteLine("Remaining shipments:");
 deliveryCenter.PrintAllShipments();
 
-//Classes<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-public class DeliveryCenter
-{
-    public string Name { get; set; } = "";
-    private Shipment?[] shipments = new Shipment?[20];
-
-    public Shipment? this[int index]
-    {
-        get
-        {
-            if (index < 0 || index >= shipments.Length)
-            {
-                return null;
-            }
-
-            return shipments[index];
-        }
-
-        set
-        {
-            if (index < 0 || index >= shipments.Length)
-            {
-                return;
-            }
-
-            shipments[index] = value;
-        }
-    }
-    public Shipment? this[string trackingCode]
-    {
-        get
-        {
-            foreach (Shipment? shipment in shipments)
-            {
-                if (shipment != null &&
-                    shipment.TrackingCode == trackingCode)
-                {
-                    return shipment;
-                }
-            }
-
-            return null;
-        }
-    }
-    public bool AddShipment(Shipment shipment)
-    {
-        if (shipment == null)
-            return false;
-
-        for (int i = 0; i < shipments.Length; i++)
-        {
-            if (shipments[i] == null)
-            {
-                shipments[i] = shipment;
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public bool RemoveShipment(string trackingCode)
-    {
-        for (int i = 0; i < shipments.Length; i++)
-        {
-            if (shipments[i] != null &&
-                shipments[i].TrackingCode == trackingCode)
-            {
-                shipments[i] = null;
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public void PrintAllShipments()
-    {
-        foreach (Shipment? shipment in shipments)
-        {
-            if (shipment != null)
-            {
-                shipment.PrintShipment();
-            }
-        }
-    }
-}
-
-public class Shipment
-    
-{
-    // Private fields
-    private string _trackingCode = "";
-    private string _description = "";
-    private decimal _weight;
-    private decimal _deliveryFee;
-
-    // Public properties
-    public string TrackingCode
-    {
-        get
-        {
-            return _trackingCode;
-        }
-        private set
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                Console.WriteLine("Invalid Tracking Code");
-                return;
-            }
-
-            _trackingCode = value;
-        }
-    }
-
-    public string Description
-    {
-        get
-        {
-            return _description;
-        }
-        set
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                Console.WriteLine("Invalid Description");
-                return;
-            }
-
-            _description = value;
-        }
-    }
-
-    public decimal Weight
-    {
-        get
-        {
-            return _weight;
-        }
-        set
-        {
-            if (value <= 0)
-            {
-                Console.WriteLine("Invalid Weight");
-                return;
-            }
-
-            _weight = value;
-        }
-    }
-
-    public decimal DeliveryFee
-    {
-        get
-        {
-            return _deliveryFee;
-        }
-        private set
-        {
-            if (value <= 0)
-            {
-                Console.WriteLine("Invalid Delivery Fee");
-                return;
-            }
-
-            _deliveryFee = value;
-        }
-    }
-
-    public DeliveryAddress Destination;
-    public virtual decimal EstimatedCost
-    {
-        get
-        {
-            return DeliveryFee + ((decimal)Weight * 5);
-        }
-    }
 
 
-    public Shipment(string trackingCode)
-    : this(
-        trackingCode,
-        "Unknown",
-        1,
-        50m,
-        new DeliveryAddress("Alexandria", "2034", 4))
-    {
-    }
-
-    public Shipment(
-        string trackingCode,
-        string description,
-        decimal weight,
-        decimal deliveryFee,
-        DeliveryAddress destination)
-    {
-        if (string.IsNullOrWhiteSpace(trackingCode))
-            Console.WriteLine("Invalid tracking code");
-
-        if (string.IsNullOrWhiteSpace(description))
-            Console.WriteLine("Invalid description");
-
-        if (weight <= 0)
-            Console.WriteLine("Invalid weight");
-
-        if (deliveryFee <= 0)
-            Console.WriteLine("Invalid delivery fee");
-
-        this.TrackingCode = trackingCode;
-        this.Description = description;
-        this.Weight = weight;
-        this.DeliveryFee = deliveryFee;
-        this.Destination = destination;
-    }
-
-    public void UpdateDeliveryFee(decimal newFee)
-    {
-        if (newFee > 0)
-        {
-            this.DeliveryFee = newFee;
-        }
-        else
-        {
-            Console.WriteLine("Invalid delivery fee");
-        }
-    }
-    public void PrintShipment()
-    {
-        Console.WriteLine($"Tracking Code: {TrackingCode}");
-        Console.WriteLine($"Description: {Description}");
-        Console.WriteLine($"Weight: {Weight}");
-        Console.WriteLine($"Delivery Fee: {DeliveryFee}");
-        Console.WriteLine($"Destination: {Destination}");
-        Console.WriteLine($"Estimated Cost: {EstimatedCost}");
-    }
-}
-
-public struct DeliveryAddress
-{
-    public string city;
-    public string street;
-    public int BuildingNumber;
 
 
-    public DeliveryAddress(string city, string street, int BuildingNumber)
-    {
-        this.city = city;
-        this.street = street;
-        this.BuildingNumber = BuildingNumber;
-    }
-
-    public override string ToString()
-    {
-        return $"FullAddress:{city} {street} {BuildingNumber}";
-    }
-}
-
-
-public class StandardShipment : Shipment
-{
-    public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
-        : base(trackingCode, description, weight, deliveryFee, destination)
-    {
-    }
-}
-
-public class ExpressShipment : Shipment
-{
-    private decimal _extraFee;
-    public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination , decimal extraFee)
-        : base(trackingCode, description, weight, deliveryFee, destination)
-    {
-        this.ExtraFee = extraFee;
-    }
-    public decimal ExtraFee
-    {
-        get
-        {
-            return _extraFee;
-        }
-        set
-        {
-            if (value < 0)
-            {
-                Console.WriteLine("Invalid Extra Fee");
-                return;
-            }
-            _extraFee = value;
-        }
-    }
-    //This is what we have taken in the course but for true override we have to use something that is not in the course yet which is
-    //the override keyword and we have to make the EstimatedCost property in the Shipment class virtual
-    //and then we can override it here in the ExpressShipment class
-    //public  decimal OverrideEstimatedCost
-    //{
-    //    get
-    //    {
-    //        return base.EstimatedCost + ExtraFee;
-    //    }
-    //}
-    public override decimal EstimatedCost
-    {
-        get
-        {
-            return base.EstimatedCost + ExtraFee;
-        }
-    }
-}
-
-public class InternationalShipment : Shipment
-{
-    private decimal _customsFee;
-    private string _destinationCountry;
-    public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee, string destinationCountry)
-        : base(trackingCode, description, weight, deliveryFee, destination)
-    {
-        this.CustomsFee = customsFee;
-        this.DestinationCountry = destinationCountry;
-    }
-    public decimal CustomsFee
-    {
-        get
-        {
-            return _customsFee;
-        }
-        set
-        {
-            if (value < 0)
-            {
-                Console.WriteLine("Invalid Customs Fee");
-                return;
-            }
-            _customsFee = value;
-        }
-    }
-    public string DestinationCountry
-    {
-        get
-        {
-            return _destinationCountry;
-        }
-        set
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                Console.WriteLine("Invalid Destination Country");
-                return;
-            }
-            _destinationCountry = value;
-        }
-    }
-    public override decimal EstimatedCost
-    {
-        get
-        {
-            return base.EstimatedCost + CustomsFee;
-        }
-    }
-
-
-}
 
 #endregion
