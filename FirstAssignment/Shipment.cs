@@ -68,13 +68,13 @@ namespace Main
             }
         }
 
-        public decimal DeliveryFee
+        public virtual decimal DeliveryFee
         {
             get
             {
                 return _deliveryFee;
             }
-            private set
+            protected internal set
             {
                 if (value <= 0)
                 {
@@ -143,7 +143,7 @@ namespace Main
                 Console.WriteLine("Invalid delivery fee");
             }
         }
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Description}");
@@ -152,6 +152,22 @@ namespace Main
             Console.WriteLine($"Destination: {Destination}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
+        public void UpdateWeight(decimal newWeight)
+        {
+            Weight = newWeight;
+        }
+        public decimal UpdateWeight(decimal newWeight,decimal packingWeight)
+        {
+            if (packingWeight > 0)
+            {
+                this.Weight = newWeight + packingWeight;
+            }
+            else
+            {
+                Console.WriteLine("Invalid weight");
+            }
+            return this.Weight;
+        }
     }
 
-}
+    }

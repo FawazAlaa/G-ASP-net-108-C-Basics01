@@ -10,6 +10,13 @@ namespace Main
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
+
+    
     }
 
     public class ExpressShipment : Shipment
@@ -35,22 +42,19 @@ namespace Main
                 }
                 _extraFee = value;
             }
+
         }
-        //This is what we have taken in the course but for true override we have to use something that is not in the course yet which is
-        //the override keyword and we have to make the EstimatedCost property in the Shipment class virtual
-        //and then we can override it here in the ExpressShipment class
-        //public  decimal OverrideEstimatedCost
-        //{
-        //    get
-        //    {
-        //        return base.EstimatedCost + ExtraFee;
-        //    }
-        //}
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee: {ExtraFee}");
+        }
+
         public override decimal EstimatedCost
         {
             get
             {
-                return base.EstimatedCost + ExtraFee;
+                return this.DeliveryFee + (Weight * 5) + ExtraFee;
             }
         }
     }
@@ -101,11 +105,58 @@ namespace Main
         {
             get
             {
-                return base.EstimatedCost + CustomsFee;
+                return this.DeliveryFee + (Weight * 5) + CustomsFee;
             }
         }
 
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee: {CustomsFee}");
+        }
 
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine($"Customs Fee: {CustomsFee}");
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+        }
     }
 
+
+    public class PriorityInternationalShipment : InternationalShipment
+    {
+        public PriorityInternationalShipment(
+            string trackingCode,
+            string description,
+            decimal weight,
+            decimal deliveryFee,
+            DeliveryAddress destination,
+            decimal customsFee,
+            string destinationCountry)
+            : base(trackingCode, description, weight, deliveryFee,
+                   destination, customsFee, destinationCountry)
+        {
+        }
+
+        public sealed override void GenerateCustomsReport()
+        {
+            Console.WriteLine("Priority Customs Report");
+            base.GenerateCustomsReport();
+        }
+    }
+
+    public sealed class CompletedShipment : Shipment
+    {
+        public CompletedShipment(
+            string trackingCode,
+            string description,
+            decimal weight,
+            decimal deliveryFee,
+            DeliveryAddress destination)
+            : base(trackingCode, description, weight,
+                   deliveryFee, destination)
+        {
+        }
+    }
 }

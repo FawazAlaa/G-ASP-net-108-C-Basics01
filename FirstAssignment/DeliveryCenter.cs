@@ -7,6 +7,7 @@ namespace Main
     public class DeliveryCenter
     {
         public string Name { get; set; } = "";
+        public Driver? Driver { get; set; }
         private Shipment?[] shipments = new Shipment?[20];
 
         public Shipment? this[int index]
