@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Main
 {
-    public class Shipment
+    public abstract class Shipment
 
     {
         // Private fields
@@ -87,13 +87,7 @@ namespace Main
         }
 
         public DeliveryAddress Destination;
-        public virtual decimal EstimatedCost
-        {
-            get
-            {
-                return DeliveryFee + ((decimal)Weight * 5);
-            }
-        }
+        public abstract decimal EstimatedCost { get; }
 
 
         public Shipment(string trackingCode)
@@ -143,14 +137,15 @@ namespace Main
                 Console.WriteLine("Invalid delivery fee");
             }
         }
-        public virtual void PrintShipment()
+        public abstract void PrintShipment();
+        protected void PrintCommonDetails()
         {
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight}");
-            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Weight: {Weight} KG");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
             Console.WriteLine($"Destination: {Destination}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
         public void UpdateWeight(decimal newWeight)
         {

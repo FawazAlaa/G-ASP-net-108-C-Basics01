@@ -26,24 +26,9 @@
 
 #endregion
 #region Question2 
-//a) What is the purpose of the sealed keyword when applied to a class?
-//The sealed keyword, when applied to a class, prevents any other class from inheriting from it,
-//effectively stopping the inheritance chain at that point.
-//b) What is the difference between a sealed class and a sealed method?
-////Sealed class: A sealed class cannot be inherited by any other class. It is the final class in the inheritance hierarchy.
-//Sealed method: A sealed method is a method that cannot be overridden in any derived class.
-//c) Can a sealed method be overridden? Why?
-//No, a sealed method cannot be overridden. The purpose of sealing a method is to prevent further overriding in derived classes,
-//ensuring that the implementation remains unchanged in the inheritance hierarchy.
-
-
-
-#endregion
-#region Question 3
-using Main;
-
 
 using Main;
+
 
 
 Driver driver = new Driver()
@@ -54,109 +39,111 @@ Driver driver = new Driver()
 };
 
 DeliveryCenter deliveryCenter = new DeliveryCenter();
+
 deliveryCenter.Name = "Delivery Center";
 deliveryCenter.Driver = driver;
 
 StandardShipment standardShipment = new StandardShipment(
-    "Fawaz1",
+    "SH001",
     "Laptop",
     3m,
     80m,
-    new DeliveryAddress("Alexandria", "Street", 1)
+    new DeliveryAddress("Alexandria", "Main Street", 10)
 );
+
 ExpressShipment expressShipment = new ExpressShipment(
-    "Fawaz2",
+    "SH002",
     "Mobile Phone",
     2m,
     60m,
-    new DeliveryAddress("Cairo", "Street", 2),
+    new DeliveryAddress("Cairo", "Main Street", 20),
     30m
 );
-InternationalShipment internationalShipment = new InternationalShipment(
-    "Fawaz3",
-    "Television",
-    8m,
-    120m,
-    new DeliveryAddress("Berlin", "Street", 3),
-    100m,
-    "Germany"
-);
+
+InternationalShipment internationalShipment =
+    new InternationalShipment(
+        "SH003",
+        "Television",
+        8m,
+        120m,
+        new DeliveryAddress("Berlin", "Main Street", 30),
+        100m,
+        "Germany"
+    );
 
 deliveryCenter.AddShipment(standardShipment);
 deliveryCenter.AddShipment(expressShipment);
 deliveryCenter.AddShipment(internationalShipment);
 
-
-Console.WriteLine("=============");
+Console.WriteLine("==========================================");
 Console.WriteLine(deliveryCenter.Name);
-Console.WriteLine("=====");
-Console.WriteLine($"Driver: {driver.FullName}");
-Console.WriteLine("------------");
+Console.WriteLine("==========================================");
 
 deliveryCenter.PrintAllShipments();
 
-Console.WriteLine("======");
-Console.WriteLine("Printing");
 
-DeliveryHelper.PrintShipmentDetails(standardShipment);
-DeliveryHelper.PrintShipmentDetails(expressShipment);
-DeliveryHelper.PrintShipmentDetails(internationalShipment);
+Console.WriteLine("==========================================");
+Console.WriteLine("Tracking Status");
+Console.WriteLine("==========================================");
 
-
-Console.WriteLine("=========");
-Console.WriteLine("Updating Weight");
-
-Console.WriteLine($"Original Weight: {standardShipment.Weight} KG");
-
-standardShipment.UpdateWeight(5m);
-
-Console.WriteLine($"Updated Weight: {standardShipment.Weight} KG");
-
-standardShipment.UpdateWeight(5m, 0.5m);
-
-Console.WriteLine($"Updated Weight After Packing: {standardShipment.Weight} KG");
+deliveryCenter.PrintTrackingStatuses();
 
 
-Console.WriteLine("=============");
-Console.WriteLine("Printing");
+Console.WriteLine("Printing using DeliveryReport:");
 
-Shipment[] shipments =
+DeliveryReport.PrintShipment(standardShipment);
+DeliveryReport.PrintShipment(expressShipment);
+DeliveryReport.PrintShipment(internationalShipment);
+
+
+Console.WriteLine("==========================================");
+Console.WriteLine("Insurance");
+Console.WriteLine("==========================================");
+
+Console.Write("Standard Shipment Insurance: ");
+DeliveryReport.PrintInsurance(standardShipment);
+
+Console.Write("Express Shipment Insurance: ");
+DeliveryReport.PrintInsurance(expressShipment);
+
+Console.Write("International Shipment Insurance: ");
+DeliveryReport.PrintInsurance(internationalShipment);
+
+Console.WriteLine("==========================================");
+Console.WriteLine("Printing Using ITrackable[]...");
+Console.WriteLine("==========================================");
+
+ITrackable[] trackableShipments =
 {
     standardShipment,
     expressShipment,
     internationalShipment
 };
 
-foreach (Shipment shipment in shipments)
+foreach (ITrackable shipment in trackableShipments)
 {
-    shipment.PrintShipment();
+    Console.WriteLine(shipment.GetTrackingStatus());
 }
 
+Console.WriteLine("==========================================");
+Console.WriteLine("Printing Using IInsurable[]...");
+Console.WriteLine("==========================================");
 
-CompletedShipment completedShipment = new CompletedShipment(
-    "Fawaz1",
-    "laptops",
-    2m,
-    50m,
-    new DeliveryAddress("Alexandria", " Street", 4)
+IInsurable[] insurableShipments =
+{
+    standardShipment,
+    expressShipment,
+    internationalShipment
+};
+
+foreach (IInsurable shipment in insurableShipments)
+{
+    Console.WriteLine($"{shipment.CalculateInsurance():F2} EGP");
+}
+
+Console.WriteLine("==========================================");
+Console.WriteLine(
+    "Interface Polymorphism Demonstrated Successfully."
 );
-
-
-PriorityInternationalShipment priorityShipment =
-    new PriorityInternationalShipment(
-        "Fawaz2",
-        "star",
-        5m,
-        100m,
-        new DeliveryAddress("deutchland", " Street", 5),
-        80m,
-        "Germany"
-    );
-
-priorityShipment.GenerateCustomsReport();
-
-// GenerateCustomsReport() is a sealed override.
-// Classes inheriting from PriorityInternationalShipment
-// cannot override this method again.
 
 #endregion

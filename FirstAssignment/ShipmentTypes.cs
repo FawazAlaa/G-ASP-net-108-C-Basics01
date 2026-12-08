@@ -4,30 +4,55 @@ using System.Text;
 
 namespace Main
 {
-    public class StandardShipment : Shipment
+    public class StandardShipment : Shipment, ITrackable, IInsurable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
 
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + (Weight * 5);
+            }
+        }
+
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine("Standard Shipment");
+            base.PrintCommonDetails();
         }
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Ready.";
 
-    
+
+        }
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.05m;
+        }
     }
 
-    public class ExpressShipment : Shipment
-    {
-        private decimal _extraFee;
-        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
-            : base(trackingCode, description, weight, deliveryFee, destination)
+        public class ExpressShipment : Shipment, ITrackable, IInsurable
         {
-            this.ExtraFee = extraFee;
-        }
-        public decimal ExtraFee
+        private decimal _extraFee;
+            public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
+                : base(trackingCode, description, weight, deliveryFee, destination)
+            {
+                this.ExtraFee = extraFee;
+            }
+            public string GetTrackingStatus()
+            {
+                return $"Shipment {TrackingCode} is Out for Delivery.";
+            }
+            public decimal CalculateInsurance()
+            {
+                return EstimatedCost * 0.08m;
+            }
+            public decimal ExtraFee
         {
             get
             {
@@ -44,32 +69,41 @@ namespace Main
             }
 
         }
-        public override void PrintShipment()
-        {
-            base.PrintShipment();
-            Console.WriteLine($"Extra Fee: {ExtraFee}");
-        }
-
         public override decimal EstimatedCost
         {
             get
             {
-                return this.DeliveryFee + (Weight * 5) + ExtraFee;
+                return DeliveryFee + (Weight * 5) + ExtraFee;
             }
+        }
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Express Shipment");
+            base.PrintCommonDetails();
+            Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
         }
     }
 
-    public class InternationalShipment : Shipment
-    {
+    public class InternationalShipment : Shipment, ITrackable, IInsurable
+        {
         private decimal _customsFee;
         private string _destinationCountry;
-        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee, string destinationCountry)
-            : base(trackingCode, description, weight, deliveryFee, destination)
-        {
-            this.CustomsFee = customsFee;
-            this.DestinationCountry = destinationCountry;
-        }
-        public decimal CustomsFee
+            public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee, string destinationCountry)
+                : base(trackingCode, description, weight, deliveryFee, destination)
+            {
+                this.CustomsFee = customsFee;
+                this.DestinationCountry = destinationCountry;
+            }
+            public string GetTrackingStatus()
+            {
+                return $"Shipment {TrackingCode} has been Delivered.";
+            }
+            public decimal CalculateInsurance()
+            {
+                return EstimatedCost * 0.12m;
+            }
+            public decimal CustomsFee
         {
             get
             {
@@ -105,15 +139,16 @@ namespace Main
         {
             get
             {
-                return this.DeliveryFee + (Weight * 5) + CustomsFee;
+                return DeliveryFee + (Weight * 5) + CustomsFee;
             }
         }
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine("International Shipment");
+            base.PrintCommonDetails();
             Console.WriteLine($"Destination Country: {DestinationCountry}");
-            Console.WriteLine($"Customs Fee: {CustomsFee}");
+            Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
         }
 
         public virtual void GenerateCustomsReport()
@@ -146,8 +181,8 @@ namespace Main
         }
     }
 
-    public sealed class CompletedShipment : Shipment
-    {
+    public sealed class CompletedShipment : Shipment, ITrackable, IInsurable
+        {
         public CompletedShipment(
             string trackingCode,
             string description,
@@ -157,6 +192,26 @@ namespace Main
             : base(trackingCode, description, weight,
                    deliveryFee, destination)
         {
+        }
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + (Weight * 5);
+                }
+            }
+            public string GetTrackingStatus()
+            {
+                return $"Shipment {TrackingCode} has been Delivered.";
+            }
+            public decimal CalculateInsurance()
+            {
+                return EstimatedCost * 0.05m;
+            }
+            public override void PrintShipment()
+        {
+            Console.WriteLine("Completed Shipment");
+            base.PrintCommonDetails();
         }
     }
 }
