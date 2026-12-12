@@ -4,14 +4,16 @@ using System.Text;
 
 namespace Main
 {
-    public struct DeliveryAddress
+    public class DeliveryAddress
     {
         public string city;
         public string street;
         public int BuildingNumber;
 
-
-        public DeliveryAddress(string city, string street, int BuildingNumber)
+        public DeliveryAddress(
+            string city,
+            string street,
+            int BuildingNumber)
         {
             this.city = city;
             this.street = street;
@@ -20,7 +22,7 @@ namespace Main
 
         public override string ToString()
         {
-            return $"FullAddress:{city} {street} {BuildingNumber}";
+            return $"FullAddress: {city} {street} {BuildingNumber}";
         }
     }
 

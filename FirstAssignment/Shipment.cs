@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Main;
 
 namespace Main
 {
-    public abstract class Shipment
+    public abstract partial class Shipment : ITrackable
 
     {
         // Private fields
@@ -13,6 +14,7 @@ namespace Main
         private decimal _weight;
         private decimal _deliveryFee;
 
+        private static int TotalShipmentsCreated;
         // Public properties
         public string TrackingCode
         {
@@ -86,7 +88,7 @@ namespace Main
             }
         }
 
-        public DeliveryAddress Destination;
+        public DeliveryAddress Destination { get; private set; }
         public abstract decimal EstimatedCost { get; }
 
 
@@ -98,6 +100,16 @@ namespace Main
             50m,
             new DeliveryAddress("Alexandria", "2034", 4))
         {
+        }
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+
+            Console.WriteLine("Shipment System Initialized");
+        }
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
         }
 
         public Shipment(
@@ -124,6 +136,7 @@ namespace Main
             this.Weight = weight;
             this.DeliveryFee = deliveryFee;
             this.Destination = destination;
+            TotalShipmentsCreated++;
         }
 
         public void UpdateDeliveryFee(decimal newFee)
@@ -151,7 +164,7 @@ namespace Main
         {
             Weight = newWeight;
         }
-        public decimal UpdateWeight(decimal newWeight,decimal packingWeight)
+        public decimal UpdateWeight(decimal newWeight, decimal packingWeight)
         {
             if (packingWeight > 0)
             {
@@ -163,6 +176,35 @@ namespace Main
             }
             return this.Weight;
         }
+        public Shipment DeepCopy()
+        {
+            Shipment copy = ShallowCopy();
+
+            copy.Destination = new DeliveryAddress(
+                this.Destination.city,
+                this.Destination.street,
+                this.Destination.BuildingNumber
+            );
+
+            return copy;
+        }
+        public Shipment CopyShipment()
+        {
+            return DeepCopy();
+        }
+
+        public Shipment ShallowCopy()
+        {
+            Shipment copy = (Shipment)this.MemberwiseClone();
+
+            TotalShipmentsCreated++;
+
+            return copy;
+        }
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
+        }
     }
 
-    }
+}

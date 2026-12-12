@@ -59,10 +59,12 @@
 #endregion
 #region Question2 
 
+
 using Main;
 
+#region Assignment 04
 
-
+// Create Driver
 Driver driver = new Driver()
 {
     DriverId = 1,
@@ -70,11 +72,13 @@ Driver driver = new Driver()
     PhoneNumber = "01234567890"
 };
 
+// Create DeliveryCenter
 DeliveryCenter deliveryCenter = new DeliveryCenter();
 
 deliveryCenter.Name = "Delivery Center";
 deliveryCenter.Driver = driver;
 
+// Create StandardShipment
 StandardShipment standardShipment = new StandardShipment(
     "SH001",
     "Laptop",
@@ -83,6 +87,7 @@ StandardShipment standardShipment = new StandardShipment(
     new DeliveryAddress("Alexandria", "Main Street", 10)
 );
 
+// Create ExpressShipment
 ExpressShipment expressShipment = new ExpressShipment(
     "SH002",
     "Mobile Phone",
@@ -92,6 +97,7 @@ ExpressShipment expressShipment = new ExpressShipment(
     30m
 );
 
+// Create InternationalShipment
 InternationalShipment internationalShipment =
     new InternationalShipment(
         "SH003",
@@ -103,34 +109,36 @@ InternationalShipment internationalShipment =
         "Germany"
     );
 
+// Add shipments
 deliveryCenter.AddShipment(standardShipment);
 deliveryCenter.AddShipment(expressShipment);
 deliveryCenter.AddShipment(internationalShipment);
 
-Console.WriteLine("==========================================");
-Console.WriteLine(deliveryCenter.Name);
-Console.WriteLine("==========================================");
+// Print all shipments
+DeliveryUtilities.PrintSystemTitle();
+
+Console.WriteLine($"Driver: {driver.FullName}");
 
 deliveryCenter.PrintAllShipments();
 
-
-Console.WriteLine("==========================================");
+// Tracking Status
+DeliveryUtilities.PrintSeparator();
 Console.WriteLine("Tracking Status");
-Console.WriteLine("==========================================");
+DeliveryUtilities.PrintSeparator();
 
 deliveryCenter.PrintTrackingStatuses();
 
-
+// DeliveryReport
 Console.WriteLine("Printing using DeliveryReport:");
 
 DeliveryReport.PrintShipment(standardShipment);
 DeliveryReport.PrintShipment(expressShipment);
 DeliveryReport.PrintShipment(internationalShipment);
 
-
-Console.WriteLine("==========================================");
+// Insurance
+DeliveryUtilities.PrintSeparator();
 Console.WriteLine("Insurance");
-Console.WriteLine("==========================================");
+DeliveryUtilities.PrintSeparator();
 
 Console.Write("Standard Shipment Insurance: ");
 DeliveryReport.PrintInsurance(standardShipment);
@@ -141,9 +149,10 @@ DeliveryReport.PrintInsurance(expressShipment);
 Console.Write("International Shipment Insurance: ");
 DeliveryReport.PrintInsurance(internationalShipment);
 
-Console.WriteLine("==========================================");
+// ITrackable[] Polymorphism
+DeliveryUtilities.PrintSeparator();
 Console.WriteLine("Printing Using ITrackable[]...");
-Console.WriteLine("==========================================");
+DeliveryUtilities.PrintSeparator();
 
 ITrackable[] trackableShipments =
 {
@@ -157,9 +166,10 @@ foreach (ITrackable shipment in trackableShipments)
     Console.WriteLine(shipment.GetTrackingStatus());
 }
 
-Console.WriteLine("==========================================");
+// IInsurable[] Polymorphism
+DeliveryUtilities.PrintSeparator();
 Console.WriteLine("Printing Using IInsurable[]...");
-Console.WriteLine("==========================================");
+DeliveryUtilities.PrintSeparator();
 
 IInsurable[] insurableShipments =
 {
@@ -173,9 +183,173 @@ foreach (IInsurable shipment in insurableShipments)
     Console.WriteLine($"{shipment.CalculateInsurance():F2} EGP");
 }
 
-Console.WriteLine("==========================================");
+DeliveryUtilities.PrintSeparator();
+
 Console.WriteLine(
     "Interface Polymorphism Demonstrated Successfully."
 );
+
+#endregion
+
+#region Assignment 05
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Static Shipment Counter");
+DeliveryUtilities.PrintSeparator();
+
+Console.WriteLine(
+    $"Total Shipments Created: {Shipment.GetTotalShipmentsCreated()}"
+);
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Reference Assignment");
+DeliveryUtilities.PrintSeparator();
+
+Shipment shipment1 = expressShipment;
+Shipment shipment2 = shipment1;
+
+Console.WriteLine($"Original Weight: {shipment1.Weight} KG");
+
+shipment2.UpdateWeight(5m);
+
+Console.WriteLine($"Original Weight After Change: {shipment1.Weight} KG");
+Console.WriteLine($"Assigned Weight: {shipment2.Weight} KG");
+
+Console.WriteLine(
+    $"Same Shipment Object: {ReferenceEquals(shipment1, shipment2)}"
+);
+
+Console.WriteLine(
+    $"Total Shipments Created: {Shipment.GetTotalShipmentsCreated()}"
+);
+
+
+shipment1.UpdateWeight(2m);
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Object Copying");
+DeliveryUtilities.PrintSeparator();
+
+Shipment actualCopy = shipment1.CopyShipment();
+
+Console.WriteLine(
+    $"Same Shipment Object: {ReferenceEquals(shipment1, actualCopy)}"
+);
+
+// Question 2 - Shallow Copy
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Shallow Copy");
+DeliveryUtilities.PrintSeparator();
+
+Shipment shallowCopy = shipment1.ShallowCopy();
+
+Console.WriteLine(
+    $"Same Shipment Object: {ReferenceEquals(shipment1, shallowCopy)}"
+);
+
+Console.WriteLine(
+    $"Same Address Object: {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}"
+);
+
+Console.WriteLine($"Original Address Before Change: {shipment1.Destination.city}");
+Console.WriteLine($"Copied Address Before Change: {shallowCopy.Destination.city}");
+
+// Change the address of the copied shipment
+shallowCopy.Destination.city = "Giza";
+
+Console.WriteLine($"Original Address After Change: {shipment1.Destination.city}");
+Console.WriteLine($"Copied Address After Change: {shallowCopy.Destination.city}");
+
+// Restore the original address
+shipment1.Destination.city = "Cairo";
+
+// Question 3 - Deep Copy
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Deep Copy");
+DeliveryUtilities.PrintSeparator();
+
+Shipment deepCopy = shipment1.DeepCopy();
+
+Console.WriteLine(
+    $"Same Shipment Object: {ReferenceEquals(shipment1, deepCopy)}"
+);
+
+Console.WriteLine(
+    $"Same Address Object: {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}"
+);
+
+Console.WriteLine($"Original Address Before Change: {shipment1.Destination.city}");
+Console.WriteLine($"Copied Address Before Change: {deepCopy.Destination.city}");
+
+// Change the address of the copied shipment
+deepCopy.Destination.city = "Giza";
+
+Console.WriteLine($"Original Address After Change: {shipment1.Destination.city}");
+Console.WriteLine($"Copied Address After Change: {deepCopy.Destination.city}");
+
+// Question 8 - Extension Methods
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Extension Methods");
+DeliveryUtilities.PrintSeparator();
+
+standardShipment.UpdateTrackingStatus("In Transit");
+
+Console.WriteLine(standardShipment.GetSummary());
+Console.WriteLine(expressShipment.GetSummary());
+Console.WriteLine(internationalShipment.GetSummary());
+
+Console.WriteLine(
+    $"Standard Shipment Delivered: {standardShipment.IsDelivered()}"
+);
+
+Console.WriteLine(
+    $"Express Shipment Delivered: {expressShipment.IsDelivered()}"
+);
+
+Console.WriteLine(
+    $"International Shipment Delivered: {internationalShipment.IsDelivered()}"
+);
+
+// Question 9 and 10 - Partial Class and Partial Method
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Partial Class and Partial Method");
+DeliveryUtilities.PrintSeparator();
+
+Console.WriteLine(
+    $"Previous Status: {standardShipment.TrackingStatus}"
+);
+
+standardShipment.UpdateTrackingStatus("Out For Delivery");
+
+Console.WriteLine(standardShipment.GetTrackingStatus());
+
+standardShipment.UpdateTrackingStatus("Delivered");
+
+Console.WriteLine(standardShipment.GetSummary());
+
+Console.WriteLine(
+    $"Is Delivered: {standardShipment.IsDelivered()}"
+);
+
+// Demonstrate updated status through the interface
+ITrackable trackable = standardShipment;
+
+Console.WriteLine(trackable.GetTrackingStatus());
+
+// Final Static Counter
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Final Shipment Counter");
+DeliveryUtilities.PrintSeparator();
+
+Console.WriteLine(
+    $"Total Shipments Created: {Shipment.GetTotalShipmentsCreated()}"
+);
+
+DeliveryUtilities.PrintSeparator();
+
+Console.WriteLine("Assignment 05 Completed Successfully.");
+
+#endregion
+
 
 #endregion

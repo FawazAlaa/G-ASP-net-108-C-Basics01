@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Main
 {
-    public class StandardShipment : Shipment, ITrackable, IInsurable
+    public class StandardShipment : Shipment, IInsurable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
             : base(trackingCode, description, weight, deliveryFee, destination)
@@ -24,30 +24,28 @@ namespace Main
             Console.WriteLine("Standard Shipment");
             base.PrintCommonDetails();
         }
-        public string GetTrackingStatus()
-        {
-            return $"Shipment {TrackingCode} is Ready.";
-
-
-        }
         public decimal CalculateInsurance()
         {
             return EstimatedCost * 0.05m;
         }
     }
 
-        public class ExpressShipment : Shipment, ITrackable, IInsurable
-        {
+    public class ExpressShipment : Shipment, IInsurable
+    {
         private decimal _extraFee;
-            public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
-                : base(trackingCode, description, weight, deliveryFee, destination)
-            {
-                this.ExtraFee = extraFee;
-            }
-            public string GetTrackingStatus()
-            {
-                return $"Shipment {TrackingCode} is Out for Delivery.";
-            }
+        public ExpressShipment(
+            string trackingCode,
+            string description,
+            decimal weight,
+            decimal deliveryFee,
+            DeliveryAddress destination,
+            decimal extraFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            this.ExtraFee = extraFee;
+            this.TrackingStatus = "Out For Delivery";
+        }
+
             public decimal CalculateInsurance()
             {
                 return EstimatedCost * 0.08m;
@@ -85,20 +83,25 @@ namespace Main
         }
     }
 
-    public class InternationalShipment : Shipment, ITrackable, IInsurable
-        {
+    public class InternationalShipment : Shipment, IInsurable
+    {
         private decimal _customsFee;
         private string _destinationCountry;
-            public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal customsFee, string destinationCountry)
-                : base(trackingCode, description, weight, deliveryFee, destination)
-            {
-                this.CustomsFee = customsFee;
-                this.DestinationCountry = destinationCountry;
-            }
-            public string GetTrackingStatus()
-            {
-                return $"Shipment {TrackingCode} has been Delivered.";
-            }
+        public InternationalShipment(
+            string trackingCode,
+            string description,
+            decimal weight,
+            decimal deliveryFee,
+            DeliveryAddress destination,
+            decimal customsFee,
+            string destinationCountry)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            this.CustomsFee = customsFee;
+            this.DestinationCountry = destinationCountry;
+            this.TrackingStatus = "Delivered";
+        }
+
             public decimal CalculateInsurance()
             {
                 return EstimatedCost * 0.12m;
@@ -181,8 +184,8 @@ namespace Main
         }
     }
 
-    public sealed class CompletedShipment : Shipment, ITrackable, IInsurable
-        {
+    public sealed class CompletedShipment : Shipment, IInsurable
+    {
         public CompletedShipment(
             string trackingCode,
             string description,
@@ -192,6 +195,7 @@ namespace Main
             : base(trackingCode, description, weight,
                    deliveryFee, destination)
         {
+            this.TrackingStatus = "Delivered";
         }
         public override decimal EstimatedCost
         {
