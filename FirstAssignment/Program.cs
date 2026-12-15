@@ -137,13 +137,21 @@ void PrintDetails<T>(T shipment) where T : Shipment
     Console.WriteLine(shipment.Weight);
 }
 
+#endregion
+#region Question 13
+//How do you apply multiple constraints? Write an example.
+//You can apply multiple constraints to a generic type parameter by separating them with commas in the where clause.
+void ProcessShipment<T>(T shipment) where T : Shipment, IComparable<T>
+{
+    Console.WriteLine(shipment.TrackingCode);
+    Console.WriteLine(shipment.Weight);
+}
+
 public class Shipment
 {
     public string TrackingCode { get; set; }
     public double Weight { get; set; }
 }
-#endregion
-#region Question 13
 
 #endregion
 #region Question 14
