@@ -8,30 +8,44 @@
 #region Question2 
 //Write a generic class Container<T> with Add and Get
 //methods.
-public class Container<T>
-{
-    private List<T> items = new List<T>();
-    public void Add(T item)
-    {
-        items.Add(item);
-    }
-    public T Get(int index)
-    {
-        if (index < 0 || index >= items.Count)
-        {
-            throw new ArgumentOutOfRangeException("Index is out of range.");
-        }
-        return items[index];
-    }
-}
+using System.Xml.Serialization;
 
-
+//public class Container<T>
+//{
+//    private List<T> items = new List<T>();
+//    public void Add(T item)
+//    {
+//        items.Add(item);
+//    }
+//    public T Get(int index)
+//    {
+//        if (index < 0 || index >= items.Count)
+//        {
+//            throw new ArgumentOutOfRangeException("Index is out of range.");
+//        }
+//        return items[index];
+//    }
+//}
 #endregion
 #region Question 3
-
+//:What are multiple type parameters? Write Pair<TKey,
+//TValue >.
+//multiple type parameters allow you to define a generic class or method that can work with more than one data type.
+void Pair<TKey, TValue>(TKey key, TValue value)
+{
+    Console.WriteLine($"Key: {key}, Value: {value}");
+}
 #endregion
 #region Question 4
-
+//What is a generic method? Write Swap<T> method.
+//a generic method is a method or a function that can work with different data types.
+//It allows you to define a method with a placeholder for the data type, which can be specified when calling the method.
+void Swap<T>(ref T a,ref T b)
+{
+    T temp = a;
+    a = b;
+    b = temp;
+}
 
 #endregion
 #region Question 5
