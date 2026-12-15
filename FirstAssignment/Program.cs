@@ -40,23 +40,30 @@ void Pair<TKey, TValue>(TKey key, TValue value)
 //What is a generic method? Write Swap<T> method.
 //a generic method is a method or a function that can work with different data types.
 //It allows you to define a method with a placeholder for the data type, which can be specified when calling the method.
-void Swap<T>(ref T a,ref T b)
-{
-    T temp = a;
-    a = b;
-    b = temp;
-}
+//void Swap<T>(ref T a,ref T b)
+//{
+//    T temp = a;
+//    a = b;
+//    b = temp;
+//}
 
 #endregion
 #region Question 5
-
-
-
-
+// Write a generic method FindMax < T > that finds maximum value
+//T FindMax<T>(T a, T b) where T : IComparable<T>
+//{
+//    return a.CompareTo(b) > 0 ? a : b;
+//}
 #endregion
 #region Question 6
-
-
+//What is a generic interface? Write IRepository<T>.
+//generic interface is an interface that can work with different data types. It allows you to define an interface with a placeholder for the data type,
+//which can be specified when implementing the interface.
+//public interface IRepository<T>
+//{
+//    void Add(T item);
+//    T Get(int index);
+//}
 #endregion
 
 #region Question 7
