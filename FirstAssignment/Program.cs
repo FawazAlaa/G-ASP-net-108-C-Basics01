@@ -9,6 +9,7 @@
 //Write a generic class Container<T> with Add and Get
 //methods.
 using System.Data;
+using System.Reflection.Metadata;
 using System.Xml.Serialization;
 
 //public class Container<T>
@@ -177,10 +178,17 @@ PrintValue(true);     // Valid - bool
 
 #endregion
 #region Question 15
-
+//What is covariance? Explain the 'out' keyword.
+//Covariance is a concept in generics that allows you to use a more derived type than originally specified.
+//It enables you to assign an object of a more derived type to a variable of a less derived type.
+//The out keyword specifies that the generic type parameter T is intended to be used as an output type rather than a direct input parameter.
+//However, not every method has to return T.
 #endregion
 #region Question 16
-
+//What is contravariance? Explain the 'in' keyword.
+//Contravariance is the opposite of covariance.
+//It allows a generic interface or delegate with a base reference type to be assigned to one with a derived reference type.
+//The in keyword specifies that the generic type parameter can be used as a direct input parameter, but not directly as a return type.
 #endregion
 #region Question 17
 
