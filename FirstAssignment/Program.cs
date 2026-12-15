@@ -128,33 +128,52 @@ PrintValue(true);     // Valid - bool
 // What is the base class constraint? Write an example.
 //the base class constraint is a constraint that can be applied to a generic type parameter to specify that the type must inherit from a specific base class.
 //T must be the specified base class itself or a class that inherits from it.
+//void PrintDetails<T>(T shipment) where T : Shipment
+//{
+//    Console.WriteLine(shipment.TrackingCode);
+//    Console.WriteLine(shipment.Weight);
+//}
 #endregion
 #region Question 12
+//How do you apply multiple constraints? Write an example.
+//You can apply multiple constraints to a generic type parameter by separating them with commas in the where clause.
+//void ProcessShipment<T>(T shipment) where T : Shipment, IComparable<T>
+//{
+//    Console.WriteLine(shipment.TrackingCode);
+//    Console.WriteLine(shipment.Weight);
+//}
 
-void PrintDetails<T>(T shipment) where T : Shipment
-{
-    Console.WriteLine(shipment.TrackingCode);
-    Console.WriteLine(shipment.Weight);
-}
+//public class Shipment
+//{
+//    public string TrackingCode { get; set; }
+//    public double Weight { get; set; }
+//}
+
 
 #endregion
 #region Question 13
-//How do you apply multiple constraints? Write an example.
-//You can apply multiple constraints to a generic type parameter by separating them with commas in the where clause.
-void ProcessShipment<T>(T shipment) where T : Shipment, IComparable<T>
-{
-    Console.WriteLine(shipment.TrackingCode);
-    Console.WriteLine(shipment.Weight);
-}
-
-public class Shipment
-{
-    public string TrackingCode { get; set; }
-    public double Weight { get; set; }
-}
+// What does the 'default' keyword do in generics?
+//the default keyword in generics is used to obtain the default value of a generic type parameter.
 
 #endregion
 #region Question 14
+//Write a SafeList<T> that returns default when the index is invalid.
+//public class SafeList<T>
+//{
+//    private List<T> items = new List<T>();
+//    public void Add(T item)
+//    {
+//        items.Add(item);
+//    }
+//    public T Get(int index)
+//    {
+//        if (index < 0 || index >= items.Count)
+//        {
+//            return default(T); // Return default value for the type T
+//        }
+//        return items[index];
+//    }
+//}
 
 #endregion
 #region Question 15
