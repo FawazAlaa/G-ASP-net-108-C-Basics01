@@ -8,6 +8,7 @@
 #region Question2 
 //Write a generic class Container<T> with Add and Get
 //methods.
+using System.Data;
 using System.Xml.Serialization;
 
 //public class Container<T>
@@ -67,13 +68,29 @@ void Pair<TKey, TValue>(TKey key, TValue value)
 #endregion
 
 #region Question 7
-
+// What is the 'struct' constraint? Write an example.
+//a struct constraint is a constraint that can be applied to a generic type parameter to specify that the type must be a value type (struct).
+//the struct constraint specifies that T must be a non-nullable value type, not necessarily a user-defined struct.
+void PrintValue<T>(T value) where T : struct
+{
+    Console.WriteLine(value);
+}
+PrintValue(5.5);      // Valid - double
+PrintValue(true);     // Valid - bool
+                      //PrintValue("Hello");  // Invalid - string is a reference type
 
 #endregion
-
-
 #region Question 8
-
+//What is the 'class' constraint? Write an example.
+//a class constraint is a constraint that can be applied to a generic type parameter to specify that the type must be a reference type (class).
+//the class constraint specifies that T must be a reference type, which includes classes, interfaces, delegates, string and arrays.
+void PrintReference<T>(T value) where T : class
+{
+    Console.WriteLine(value);
+}
+//PrintReference(5.5);      // Invalid - double is a value type
+//PrintReference(true);     // Invalid - bool is a value type
+PrintReference("Hello");  // Valid - string is a reference type
 
 #endregion
 
