@@ -84,29 +84,64 @@ PrintValue(true);     // Valid - bool
 //What is the 'class' constraint? Write an example.
 //a class constraint is a constraint that can be applied to a generic type parameter to specify that the type must be a reference type (class).
 //the class constraint specifies that T must be a reference type, which includes classes, interfaces, delegates, string and arrays.
-void PrintReference<T>(T value) where T : class
-{
-    Console.WriteLine(value);
-}
-//PrintReference(5.5);      // Invalid - double is a value type
-//PrintReference(true);     // Invalid - bool is a value type
-PrintReference("Hello");  // Valid - string is a reference type
+//void PrintReference<T>(T value) where T : class
+//{
+//    Console.WriteLine(value);
+//}
+////PrintReference(5.5);      // Invalid - double is a value type
+////PrintReference(true);     // Invalid - bool is a value type
+//PrintReference("Hello");  // Valid - string is a reference type
 
 #endregion
 
 
 #region Question 9
-
+// What is the 'new()' constraint? Write an example.
+//the new() constraint is a constraint that can be applied to a generic type parameter to specify that the type must have a public parameterless constructor.
+//must have a public parameterless constructor, which allows you to create instances of the type using the new operator without any arguments.
+//void CreateInstance<T>() where T : new()
+//{
+//    T instance = new T();
+//    Console.WriteLine($"Created instance of type: {typeof(T).Name}");
+//}
+//CreateInstance<MyClass>();  // Valid - MyClass has a public parameterless constructor
+//public class MyClass
+//{
+//    public MyClass()
+//    {
+//        // Parameterless constructor
+//    }
+//}
 #endregion
 
 #region Question 10
+// What is the interface constraint? Write an example.
+//the interface constraint is a constraint that can be applied to a generic type parameter to specify that the type must implement a specific interface.
+//T FindMax<T>(T a, T b) where T : IComparable<T>
+//{
+//    return a.CompareTo(b) > 0 ? a : b;
+//}
+
 
 #endregion
 #region Question 11
-
+// What is the base class constraint? Write an example.
+//the base class constraint is a constraint that can be applied to a generic type parameter to specify that the type must inherit from a specific base class.
+//T must be the specified base class itself or a class that inherits from it.
 #endregion
 #region Question 12
 
+void PrintDetails<T>(T shipment) where T : Shipment
+{
+    Console.WriteLine(shipment.TrackingCode);
+    Console.WriteLine(shipment.Weight);
+}
+
+public class Shipment
+{
+    public string TrackingCode { get; set; }
+    public double Weight { get; set; }
+}
 #endregion
 #region Question 13
 
