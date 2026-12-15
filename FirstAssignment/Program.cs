@@ -9,6 +9,7 @@
 //Write a generic class Container<T> with Add and Get
 //methods.
 using System.Data;
+using System.Numerics;
 using System.Reflection.Metadata;
 using System.Xml.Serialization;
 
@@ -191,15 +192,74 @@ PrintValue(true);     // Valid - bool
 //The in keyword specifies that the generic type parameter can be used as a direct input parameter, but not directly as a return type.
 #endregion
 #region Question 17
-
+//What is the difference between covariance and contravariance ?
+//Covariance allows you to assign a derived to a base type, while contravariance allows you to assign a base to a derived type.
+//meaning that covariance is used for output scenarios, while contravariance is used for input scenarios.
 #endregion
 #region Question 18
+//Q18: How do static members work in generic types?
 
+//// Static members in generic types belong to the constructed
+// generic type rather than individual instances.
+// Each distinct constructed generic type has its own copy
+// of static fields. Static members may use the generic type
+// parameter T, but they are not required to.
 #endregion
 #region Question 19
-
+//How can you inherit from a generic class?
+//You inherit from a generic class just as you would from a normal class, but you must specify its generic type argument.
+//The derived class can be generic or non-generic.
 #endregion
 #region Question 20
+// Complete Exercise -Create a generic Cache < TKey,
+//TValue>with Add, Get, Remove, Contains, and expiration support.
+
+public class Cache<TKey, TValue> where TKey : notnull
+{
+    private readonly Dictionary<TKey, (TValue Value, DateTime? Expiration)>
+        items = new();
+
+    public void Add(TKey key, TValue value, TimeSpan? duration = null)
+    {
+        DateTime? expiration = duration.HasValue
+            ? DateTime.UtcNow.Add(duration.Value)
+            : null;
+
+        items[key] = (value, expiration);
+    }
+
+    public TValue? Get(TKey key)
+    {
+        if (Contains(key))
+        {
+            return items[key].Value;
+        }
+
+        return default;
+    }
+
+    public void Remove(TKey key)
+    {
+        items.Remove(key);
+    }
+
+    public bool Contains(TKey key)
+    {
+        if (!items.TryGetValue(key, out var item))
+        {
+            return false;
+        }
+
+        if (item.Expiration.HasValue &&
+            DateTime.UtcNow >= item.Expiration.Value)
+        {
+            items.Remove(key);
+            return false;
+        }
+
+        return true;
+    }
+}
 
 #endregion
 
