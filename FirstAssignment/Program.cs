@@ -46,7 +46,6 @@ Action<string> printGrade = grade => Console.WriteLine(grade);
 formattedGrades.ForEach(printGrade);
 
 #endregion
-#region Question2 
 #region Exercise 2
 
 SortedList<int, string> leaderboard = new SortedList<int, string>()
@@ -84,33 +83,53 @@ foreach (var player in leaderboard)
 }
 
 #endregion
-#endregion
-#region Question 15
-//What is covariance? Explain the 'out' keyword.
-//Covariance is a concept in generics that allows you to use a more derived type than originally specified.
-//It enables you to assign an object of a more derived type to a variable of a less derived type.
-//The out keyword specifies that the generic type parameter T is intended to be used as an output type rather than a direct input parameter.
-//However, not every method has to return T.
-#endregion
-#region Question 16
-//What is contravariance? Explain the 'in' keyword.
-//Contravariance is the opposite of covariance.
-//It allows a generic interface or delegate with a base reference type to be assigned to one with a derived reference type.
-//The in keyword specifies that the generic type parameter can be used as a direct input parameter, but not directly as a return type.
-#endregion
-#region Question 17
-//What is the difference between covariance and contravariance ?
-//Covariance allows you to assign a derived to a base type, while contravariance allows you to assign a base to a derived type.
-//meaning that covariance is used for output scenarios, while contravariance is used for input scenarios.
-#endregion
-#region Question 18
-//Q18: How do static members work in generic types?
+#region Exercise 3
 
-//// Static members in generic types belong to the constructed
-// generic type rather than individual instances.
-// Each distinct constructed generic type has its own copy
-// of static fields. Static members may use the generic type
-// parameter T, but they are not required to.
+Dictionary<string, string> phoneBook =
+    new Dictionary<string, string>()
+{
+    { "Ahmed", "01011111111" },
+    { "Sara", "01022222222" },
+    { "Ali", "01033333333" },
+    { "Mona", "01044444444" }
+};
+
+phoneBook["Omar"] = "01055555555";
+
+try
+{
+    phoneBook.Add("Ahmed", "01099999999");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+
+bool added = phoneBook.TryAdd("Ahmed", "01099999999");
+
+Console.WriteLine($"Contact added: {added}");
+
+
+if (phoneBook.TryGetValue("Mohamed", out string? phoneNumber))
+{
+    Console.WriteLine(phoneNumber);
+}
+else
+{
+    Console.WriteLine("Contact does not exist");
+}
+
+string result = phoneBook.GetValueOrDefault(
+    "Mohamed", "Not Found"
+);
+
+Console.WriteLine(result);
+
+
+Console.WriteLine($"Names: {string.Join(", ", phoneBook.Keys)}");
+
+Console.WriteLine($"Numbers: {string.Join(", ", phoneBook.Values)}");
+
 #endregion
 
 
