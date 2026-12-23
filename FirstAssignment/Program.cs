@@ -47,7 +47,43 @@ formattedGrades.ForEach(printGrade);
 
 #endregion
 #region Question2 
+#region Exercise 2
 
+SortedList<int, string> leaderboard = new SortedList<int, string>()
+{
+    { 500, "Ahmed" },
+    { 200, "Sara" },
+    { 800, "Ali" },
+    { 350, "Mona" }
+};
+
+foreach (KeyValuePair<int, string> player in leaderboard)
+{
+    Console.WriteLine($"{player.Key}: {player.Value}");
+}
+
+Console.WriteLine($"First Key: {leaderboard.Keys[0]}");
+Console.WriteLine($"First Value: {leaderboard.Values[0]}");
+
+Console.WriteLine($"Score 500 exists: {leaderboard.ContainsKey(500)}");
+if (leaderboard.TryGetValue(999, out string? playerName))
+{
+    Console.WriteLine(playerName);
+}
+else
+{
+    Console.WriteLine("Player not found");
+}
+leaderboard.Remove(200);
+
+Console.WriteLine("Updated Leaderboard:");
+
+foreach (var player in leaderboard)
+{
+    Console.WriteLine($"{player.Key}: {player.Value}");
+}
+
+#endregion
 #endregion
 #region Question 15
 //What is covariance? Explain the 'out' keyword.
