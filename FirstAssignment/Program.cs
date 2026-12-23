@@ -179,3 +179,35 @@ Console.WriteLine($"Is Subset: {subset.IsSubsetOf(setA)}");
 #endregion
 
 
+#region Exercise 5
+
+Queue<string> printQueue = new Queue<string>();
+
+printQueue.Enqueue("Report.pdf");
+printQueue.Enqueue("Invoice.pdf");
+printQueue.Enqueue("Letter.docx");
+printQueue.Enqueue("Resume.pdf");
+printQueue.Enqueue("Photo.jpg");
+
+Console.WriteLine(string.Join(", ", printQueue));
+Console.WriteLine($"Count: {printQueue.Count}");
+Console.WriteLine($"Next Document: {printQueue.Peek()}");
+
+while (printQueue.Count > 0)
+{
+    string document = printQueue.Dequeue();
+
+    Console.WriteLine($"Printing: {document}");
+}
+
+
+if (printQueue.TryDequeue(out string? nextDocument))
+{
+    Console.WriteLine($"Printing: {nextDocument}");
+}
+else
+{
+    Console.WriteLine("The queue is empty");
+}
+
+#endregion
