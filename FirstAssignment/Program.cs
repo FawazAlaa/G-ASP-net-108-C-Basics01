@@ -211,3 +211,35 @@ else
 }
 
 #endregion
+
+#region Exercise 6
+
+Stack<string> browserHistory = new Stack<string>();
+
+browserHistory.Push("google.com");
+browserHistory.Push("github.com");
+browserHistory.Push("stackoverflow.com");
+browserHistory.Push("youtube.com");
+browserHistory.Push("claude.ai");
+
+Console.WriteLine($"Current Page: {browserHistory.Peek()}");
+for (int i = 0; i < 3; i++)
+{
+    string page = browserHistory.Pop();
+
+    Console.WriteLine($"Leaving: {page}");
+}
+
+Console.WriteLine($"Current Page: {browserHistory.Peek()}");
+browserHistory.Clear();
+
+if (browserHistory.TryPop(out string? previousPage))
+{
+    Console.WriteLine(previousPage);
+}
+else
+{
+    Console.WriteLine("Browser history is empty");
+}
+
+#endregion
